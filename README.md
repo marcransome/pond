@@ -316,11 +316,12 @@ The project sources will be mounted at `/workspaces/pond`, and the container wil
  - See CONTRIBUTING.md and CODE_OF_CONDUCT.md before contributing changes
    to the project
  - Install/reinstall pond in the container by running: tools/install
- - Start the full unit test suite by running: tools/test
+ - Start the full unit test suite by running: fishtape tests/*.fish
  - To run individual test files, invoke fishtape directly. For example, to
    run the 'create' command tests: fishtape tests/create.fish
  - To update the man pages, make your changes in the docs/pond.md file then
    regenerate the html5 and roff format files in docs/ by running: tools/gen-doc
+ - File an issue or bug report at: https://github.com/marcransome/pond/issues
 
  But most of all, have fun!
 

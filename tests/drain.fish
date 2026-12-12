@@ -2,6 +2,8 @@ set parent (dirname (status --current-filename))
 source $parent/fixtures/functions.fish
 source $parent/fixtures/variables.fish
 
+emit pond_install
+
 set command_usage "\
 Usage:
     pond drain [options] ponds...

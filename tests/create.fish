@@ -119,3 +119,5 @@ __pond_setup 1 enabled loaded unpopulated
 @test "pond create: command error shown for existing pond" (pond create $pond_name 2>&1 | string collect) = $already_exists_error
 __pond_tear_down
 __pond_event_reset
+
+return 0

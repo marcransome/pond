@@ -2,6 +2,8 @@ set parent (dirname (status --current-filename))
 source $parent/fixtures/functions.fish
 source $parent/fixtures/variables.fish
 
+emit pond_install
+
 @echo "pond init: success tests for single enabled pond"
 __pond_setup 1 enabled unloaded populated
 @test "setup: pond is enabled" (contains $pond_home/$pond_name $pond_function_path) $status -eq $success
@@ -57,3 +59,5 @@ __pond_setup 3 disabled unloaded populated
 @test "pond init: $pond_name_prefix-2 autounload function inaccessible" (functions -q {$pond_name_prefix-2}_{$pond_autounload_suffix}) $status -eq $failure
 @test "pond init: $pond_name_prefix-3 autounload function inaccessible" (functions -q {$pond_name_prefix-3}_{$pond_autounload_suffix}) $status -eq $failure
 __pond_tear_down
+
+return 0

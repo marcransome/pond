@@ -19,29 +19,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install fish shell
-        uses: fish-shop/install-fish-shell@31111fa6eb327c8cab72ea9b3b7cca4c27b9c076 # v2.1.38
+        uses: fish-shop/install-fish-shell@e9b65608796ecab62e15c39a0398b66837d0cf9a # v2.1.39
       - name: Check indentation
-        uses: fish-shop/indent-check@e5f338ce940d3271791e4ebc7390a28e5639d97f # v2.2.129
+        uses: fish-shop/indent-check@624a767d056d069e790618bf1024c45c5cd9edea # v2.2.130
   syntax:
     name: Syntax check
     runs-on: ubuntu-latest
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install fish shell
-        uses: fish-shop/install-fish-shell@31111fa6eb327c8cab72ea9b3b7cca4c27b9c076 # v2.1.38
+        uses: fish-shop/install-fish-shell@e9b65608796ecab62e15c39a0398b66837d0cf9a # v2.1.39
       - name: Syntax check fish files
-        uses: fish-shop/syntax-check@e73305a5340afe528f22242e1648db241279f9d4 # v2.2.127
+        uses: fish-shop/syntax-check@4b4b90a05c6b7063e07ff8c3e2e67e928a4db9f6 # v2.2.128
   tests:
     name: Unit tests
     strategy:
@@ -50,7 +50,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Checkout repository
@@ -58,14 +58,14 @@ jobs:
       - name: Fetch repository history for access to tags in tests
         run: git fetch --prune --unshallow --tags --force
       - name: Install fish shell
-        uses: fish-shop/install-fish-shell@31111fa6eb327c8cab72ea9b3b7cca4c27b9c076 # v2.1.38
+        uses: fish-shop/install-fish-shell@e9b65608796ecab62e15c39a0398b66837d0cf9a # v2.1.39
       - name: Install pond
-        uses: fish-shop/install-plugin@55eea954f2aed8bb0fbb16cd3ff24abd3dffbe78 # v2.3.130
+        uses: fish-shop/install-plugin@20e60d7c76865cdc5bf8625bdd78f8e2cb344b57 # v2.3.131
         with:
           plugin-manager: fisher
           plugins: ${{ github.workspace }}
       - name: Run Fishtape tests
-        uses: fish-shop/run-fishtape-tests@4888e1f15b4f53b87d874e0c2da729d16752bba7 # v2.3.130
+        uses: fish-shop/run-fishtape-tests@10f221910ba27a421af41eb7c67ad3c480353fe7 # v2.3.131
         with:
           patterns: tests/**.fish
   install:
@@ -77,15 +77,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Harden runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install fish shell
-        uses: fish-shop/install-fish-shell@31111fa6eb327c8cab72ea9b3b7cca4c27b9c076 # v2.1.38
+        uses: fish-shop/install-fish-shell@e9b65608796ecab62e15c39a0398b66837d0cf9a # v2.1.39
       - name: Install pond using ${{ matrix.plugin-manager }}
-        uses: fish-shop/install-plugin@55eea954f2aed8bb0fbb16cd3ff24abd3dffbe78 # v2.3.130
+        uses: fish-shop/install-plugin@20e60d7c76865cdc5bf8625bdd78f8e2cb344b57 # v2.3.131
         with:
           plugin-manager: ${{ matrix.plugin-manager }}
           plugins: ${{ github.workspace }}

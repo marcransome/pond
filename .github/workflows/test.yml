@@ -27,7 +27,7 @@ jobs:
       - name: Install fish shell
         uses: fish-shop/install-fish-shell@f8eb0310b6f6736a251a48384dd8096bba1871b9 # v2.1.40
       - name: Check indentation
-        uses: fish-shop/indent-check@624a767d056d069e790618bf1024c45c5cd9edea # v2.2.130
+        uses: fish-shop/indent-check@182c93ec485b18151e63dc4e8e552fa4aedf2304 # v2.2.131
   syntax:
     name: Syntax check
     runs-on: ubuntu-latest
@@ -41,7 +41,7 @@ jobs:
       - name: Install fish shell
         uses: fish-shop/install-fish-shell@f8eb0310b6f6736a251a48384dd8096bba1871b9 # v2.1.40
       - name: Syntax check fish files
-        uses: fish-shop/syntax-check@4b4b90a05c6b7063e07ff8c3e2e67e928a4db9f6 # v2.2.128
+        uses: fish-shop/syntax-check@8488aa2538ff1da4052d5efcee371ea513db6563 # v2.2.129
   tests:
     name: Unit tests
     strategy:
@@ -65,7 +65,7 @@ jobs:
           plugin-manager: fisher
           plugins: ${{ github.workspace }}
       - name: Run Fishtape tests
-        uses: fish-shop/run-fishtape-tests@10f221910ba27a421af41eb7c67ad3c480353fe7 # v2.3.131
+        uses: fish-shop/run-fishtape-tests@f2a1ad5b2f608a2d83a034b3be31042769f649aa # v2.3.132
         with:
           patterns: tests/**.fish
   install:
